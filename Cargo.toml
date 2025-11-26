@@ -1,0 +1,75 @@
+[package]
+name = "lighter-sdk"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A pure Rust SDK for Lighter DEX - zk-powered perpetual futures exchange"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/lighter-sdk"
+documentation = "https://docs.rs/lighter-sdk"
+keywords = ["lighter", "dex", "trading", "crypto", "zk"]
+categories = ["api-bindings", "cryptography", "web-programming"]
+readme = "README.md"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "macros", "sync"] }
+tokio-tungstenite = { version = "0.20", features = ["connect", "handshake", "rustls-tls-webpki-roots"] }
+futures-util = { version = "0.3", features = ["std", "async-await", "sink"] }
+
+# HTTP client
+reqwest = { version = "0.11", default-features = false, features = ["json", "rustls-tls", "multipart"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Cryptography
+hex = "0.4"
+base64 = "0.21"
+rand = "0.8"
+num-bigint = "0.4"
+num-traits = "0.2"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging
+tracing = "0.1"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Decimal for price/quantity handling
+rust_decimal = { version = "1.33", features = ["maths"] }
+rust_decimal_macros = "1.33"
+
+# Thread-safe data structures
+parking_lot = "0.12"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+dotenv = "0.15"
+
+[[example]]
+name = "basic_usage"
+path = "examples/basic_usage.rs"
+
+[[example]]
+name = "place_order"
+path = "examples/place_order.rs"
+
+[[example]]
+name = "websocket_orderbook"
+path = "examples/websocket_orderbook.rs"
+
+[[example]]
+name = "account_fills"
+path = "examples/account_fills.rs"
+
+[features]
+default = []
+# Enable WebSocket support (enabled by default via tokio-tungstenite)
+websocket = []
